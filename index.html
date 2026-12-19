@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSpark Learning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="logo" onclick="showPage('home')"><div class="logo-icon">🎓</div><div>Edu<span>Spark</span><small>Learning</small></div></div>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <nav id="navigation">
+   <button onclick="showPage('home')">Home</button>
+   <button onclick="showPage('about')">About Us</button>
+   <button id="loginNav" onclick="showPage('login')">Student Login</button>
+   <button id="signupNav" class="nav-cta" onclick="showPage('signup')">Student Sign Up</button>
+   <button id="dashboardNav" class="hidden" onclick="showPage('dashboard')">Dashboard</button>
+   <button id="logoutNav" class="hidden" onclick="logout()">Logout</button>
+  </nav>
+ </div>
+</header>
+<div id="app">
+<section id="home" class="view">
+ <div class="hero">
+  <div><span class="eyebrow">YOUR CAREER JOURNEY STARTS HERE</span>
+   <h1>Build Your Skills.<br>Master Your Interviews.<br><span>Grow Your Career.</span></h1>
+   <p>EduSpark Learning empowers students with AI-driven daily practice, personalised mock interviews, professional resume improvement, and career opportunities.</p>
+   <div class="actions">
+    <button class="btn primary" onclick="showPage('signup')">Get Started →</button>
+    <button class="btn secondary" onclick="showPage('login')">♙ Student Login</button>
+    <button class="btn secondary" onclick="showPage('about')">Explore Features</button>
+   </div>
+  </div>
+  <div class="hero-art"><div class="float-card float-one">🎓 Your future<small>Starts with one step</small></div><div class="student">👩🏻‍🎓</div><div class="float-card float-two">🏆 Keep growing<small>Track your progress</small></div></div>
+ </div>
+ <div class="features">
+  <div class="feature" onclick="protectedPage('practice')"><div class="feature-icon">▦</div><div><b>Daily Practice</b><p>Sharpen your skills with personalised questions.</p></div></div>
+  <div class="feature" onclick="protectedPage('interview')"><div class="feature-icon">🎙</div><div><b>AI Mock Interviews</b><p>Practise interviews and receive feedback.</p></div></div>
+  <div class="feature" onclick="protectedPage('resume')"><div class="feature-icon">▤</div><div><b>AI Resume Builder</b><p>Create an ATS-friendly resume.</p></div></div>
+  <div class="feature" onclick="protectedPage('jobs')"><div class="feature-icon">▣</div><div><b>Find Jobs</b><p>Discover jobs and internships.</p></div></div>
+ </div>
+ <section class="section"><div class="section-title"><span class="eyebrow">YOUR PATH TO PROGRESS</span><h2>How <span>EduSpark</span> Works</h2><p>A simple path from preparation to career confidence.</p></div>
+  <div class="steps">
+   <div class="step"><div class="step-icon">♙</div><b>Sign Up</b><p>Create your student account.</p></div>
+   <div class="step"><div class="step-icon">▥</div><b>Practise & Prepare</b><p>Improve with learning tools.</p></div>
+   <div class="step"><div class="step-icon">🏆</div><b>Get Feedback</b><p>Understand your progress.</p></div>
+   <div class="step"><div class="step-icon">🚀</div><b>Achieve Your Goals</b><p>Prepare for your career.</p></div>
+  </div>
+ </section>
+ <div class="panels">
+  <div class="panel"><h3>🎓 Supported Courses</h3><p>For every student, every stream.</p><div class="tags"><span>Engineering</span><span>BCA / MCA</span><span>B.Com</span><span>BBA / MBA</span><span>Medical</span><span>Pharmacy</span><span>Nursing</span><span>Law</span><span>Arts</span><span>Science</span><span>Commerce</span><span>And more</span></div></div>
+  <div class="panel career"><div><h3>Unlock Your<br>Career Potential</h3><p>With EduSpark Learning</p><button class="btn secondary" onclick="showPage('signup')">Join Now →</button></div><div class="career-icon">🏆</div></div>
+  <div class="panel"><h3>“ Your Growth Matters ”</h3><p>Practise consistently, understand your progress, and prepare for opportunities with confidence.</p><br><b>EDUSPARK LEARNING</b></div>
+ </div>
+</section>
+
+<section id="login" class="view hidden page"><div class="card form-layout">
+ <span class="eyebrow">EDUSPARK LEARNING</span><h1>Welcome Back!</h1><p>Login to continue your learning journey.</p>
+ <form onsubmit="loginUser(event)"><label>Email Address</label><input id="loginEmail" type="email" required placeholder="Enter your email"><label>Password</label><input type="password" required placeholder="Enter your password"><button class="btn primary full">Student Login →</button></form>
+ <div class="form-switch">New to EduSpark? <button onclick="showPage('signup')">Create an account</button></div>
+ <div class="notice">Frontend demo: login is simulated. Real secure authentication will be added through the backend.</div>
+</div></section>
+
+<section id="signup" class="view hidden page"><div class="card form-layout">
+ <span class="eyebrow">JOIN EDUSPARK LEARNING</span><h1>Create Your Account</h1><p>Start building your skills and career confidence.</p>
+ <form onsubmit="signupUser(event)">
+  <label>Full Name</label><input id="studentName" required placeholder="Enter your full name">
+  <label>Email Address</label><input id="studentEmail" type="email" required placeholder="Enter your email">
+  <label>Mobile Number</label><input type="tel" placeholder="Enter mobile number">
+  <label>College / University</label><input placeholder="Enter college name">
+  <label>Course / Degree</label><select required><option value="">Select course</option><option>Engineering</option><option>BCA</option><option>MCA</option><option>B.Com</option><option>BBA</option><option>MBA</option><option>BA</option><option>B.Sc</option><option>Medical</option><option>Pharmacy</option><option>Nursing</option><option>Law</option><option>Agriculture</option><option>Diploma</option><option>Other</option></select>
+  <label>Branch / Department</label><input placeholder="Enter your branch">
+  <label>Interested Job Role</label><input placeholder="e.g. Analyst, Developer, Teacher">
+  <label>Password</label><input type="password" minlength="6" required placeholder="Create a password">
+  <button class="btn primary full">Create Student Account →</button>
+ </form>
+ <div class="form-switch">Already registered? <button onclick="showPage('login')">Login</button></div>
+ <div class="notice">Demo registration only. Do not use a real password until secure backend authentication is implemented.</div>
+</div></section>
+
+<section id="dashboard" class="view hidden page">
+ <span class="eyebrow">STUDENT OVERVIEW</span><h1 id="welcome">Welcome to EduSpark!</h1><p class="page-intro">Keep moving forward. Every practice session counts.</p>
+ <div class="dashboard-stats">
+  <div class="stat"><small>Practice Sessions</small><strong>12</strong><small>Learning progress</small></div>
+  <div class="stat"><small>Mock Interviews</small><strong>4</strong><small>Keep practising</small></div>
+  <div class="stat"><small>Resume Status</small><strong>In Progress</strong><small>Improve your profile</small></div>
+  <div class="stat"><small>Saved Jobs</small><strong id="savedCount">0</strong><small>Career opportunities</small></div>
+ </div>
+ <div class="dash-grid">
+  <div class="card"><h2>Your Learning Journey</h2><p>Track your preparation areas.</p><label>Daily Practice — 65%</label><div class="progress"><span style="width:65%"></span></div><label>Interview Preparation — 42%</label><div class="progress"><span style="width:42%"></span></div><label>Resume Improvement — 30%</label><div class="progress"><span style="width:30%"></span></div></div>
+  <div class="card"><h2>Quick Actions</h2><button class="quick" onclick="showPage('practice')">▦ Start Daily Practice →</button><button class="quick" onclick="showPage('interview')">🎙 Practise an Interview →</button><button class="quick" onclick="showPage('resume')">▤ Improve Your Resume →</button><button class="quick" onclick="showPage('jobs')">▣ Explore Jobs →</button></div>
+ </div>
+</section>
+
+<section id="practice" class="view hidden page"><span class="eyebrow">BUILD YOUR FOUNDATION</span><h1>Daily Practice</h1><p class="page-intro">Strengthen your skills with focused practice sessions.</p>
+ <div class="card"><h2>Choose a Practice Area</h2><div class="category-grid">
+  <button class="category" onclick="startPractice('Aptitude')">∑<strong>Aptitude</strong><small>Numerical problem solving</small></button>
+  <button class="category" onclick="startPractice('Logical Reasoning')">◇<strong>Logical Reasoning</strong><small>Reasoning and patterns</small></button>
+  <button class="category" onclick="startPractice('Verbal Ability')">Aa<strong>Verbal Ability</strong><small>Language skills</small></button>
+  <button class="category" onclick="startPractice('Technical Knowledge')">⌘<strong>Technical Knowledge</strong><small>Subject knowledge</small></button>
+  <button class="category" onclick="startPractice('HR Questions')">◎<strong>HR Questions</strong><small>Professional skills</small></button>
+  <button class="category" onclick="startPractice('Course-Specific')">✦<strong>Course-Specific</strong><small>Questions for your course</small></button>
+ </div></div>
+ <div id="questionArea" class="card hidden question-area"><span class="eyebrow" id="questionCategory">PRACTICE QUESTION</span><h2 id="questionText">Question</h2><div id="questionOptions" class="options"></div><button class="btn primary" onclick="checkAnswer()">Submit Answer →</button><p id="answerResult"></p></div>
+</section>
+
+<section id="interview" class="view hidden page"><span class="eyebrow">PRACTISE WITH CONFIDENCE</span><h1>AI Mock Interviews</h1><p class="page-intro">Prepare for interviews with structured practice.</p>
+ <div class="card"><h2>Set Up Your Interview</h2><label>Interview Category</label><select id="interviewType"><option>HR Interview</option><option>Technical Interview</option><option>Aptitude Interview</option><option>Course-Specific Interview</option><option>Job Role-Based Interview</option></select>
+  <label>Difficulty</label><select><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><label>Target Job Role</label><input id="jobRole" placeholder="Enter your target job role"><label>Interview Mode</label><select><option>Text-Based Interview</option><option>Voice-Based (Optional - coming later)</option></select>
+  <button class="btn primary full" onclick="startInterview()">Start Practice Interview →</button>
+  <div id="interviewBox" class="notice hidden"><b>AI Interview Practice</b><p id="aiQuestion" class="ai-question">Tell me about yourself.</p><textarea id="interviewAnswer" rows="4" placeholder="Type your answer here..."></textarea><button class="btn primary full" onclick="nextInterviewQuestion()">Submit Answer</button><p id="interviewFeedback"></p></div>
+  <div class="notice">This is a frontend interview demonstration. Real AI question generation and answer evaluation require a secure AI backend.</div>
+ </div>
+</section>
+
+<section id="resume" class="view hidden page"><span class="eyebrow">PUT YOUR BEST FOOT FORWARD</span><h1>AI Resume Builder</h1><p class="page-intro">Prepare a clear, role-focused resume that reflects your real strengths.</p>
+ <div class="card"><h2>Resume Workspace</h2><label>Upload Existing Resume (PDF or DOCX)</label><input type="file" id="resumeFile" accept=".pdf,.doc,.docx"><label>Target Job Role</label><input placeholder="Enter target job role"><label>Paste Job Description</label><textarea rows="5" placeholder="Paste the job description here..."></textarea><button class="btn primary full" onclick="resumeDemo()">Review My Resume →</button><p id="resumeMessage" class="notice hidden"></p><div class="notice">Resume analysis, ATS scoring and PDF/DOCX generation will be connected to the AI backend later.</div></div>
+</section>
+
+<section id="jobs" class="view hidden page"><span class="eyebrow">EXPLORE OPPORTUNITIES</span><h1>Job Search</h1><p class="page-intro">Explore sample opportunities and internships.</p>
+ <div class="card"><label>Search Job Role</label><input id="jobSearch" placeholder="Search by job title"><label>Location</label><input id="jobLocation" placeholder="Enter preferred location"><button class="btn primary full" onclick="filterJobs()">Search Jobs →</button></div>
+ <div id="jobResults" class="job-results">
+  <div class="card job" data-title="Graduate Trainee"><div class="job-icon">▣</div><div class="job-info"><h3>Graduate Trainee</h3><p>Sample opportunity · Multiple locations · Full-time</p></div><button class="save" onclick="saveJob(this)">Save Job</button></div>
+  <div class="card job" data-title="Business Operations Intern"><div class="job-icon">▣</div><div class="job-info"><h3>Business Operations Intern</h3><p>Sample opportunity · Hybrid · Internship</p></div><button class="save" onclick="saveJob(this)">Save Job</button></div>
+  <div class="card job" data-title="Junior Analyst"><div class="job-icon">▣</div><div class="job-info"><h3>Junior Analyst</h3><p>Sample opportunity · Remote · Graduate</p></div><button class="save" onclick="saveJob(this)">Save Job</button></div>
+ </div><div class="notice">These are sample listings for the design demonstration, not verified live vacancies.</div>
+</section>
+
+<section id="support" class="view hidden page"><span class="eyebrow">WE ARE HERE TO HELP</span><h1>Student Support</h1><p class="page-intro">Send a private enquiry to the EduSpark Learning support team.</p>
+ <div class="card form-layout"><h2>Submit an Enquiry</h2><form onsubmit="submitSupport(event)">
+  <label>Student Name</label><input id="supportName" readonly><label>Registered Student Email</label><input id="supportEmail" readonly><label>Enquiry Category</label><select required><option value="">Select category</option><option>Login and Account Issues</option><option>Daily Practice Support</option><option>AI Mock Interview Support</option><option>Resume Builder Support</option><option>Job Search Support</option><option>Technical Issues</option><option>Other</option></select>
+  <label>Subject</label><input required placeholder="Enter subject"><label>Message</label><textarea rows="5" required placeholder="Describe your enquiry..."></textarea><button class="btn primary full">Submit Enquiry →</button>
+ </form><div id="supportResult" class="notice hidden"></div><div class="support-note">🔒 Student-only support. Your registered account email is automatically displayed. Actual private storage and email delivery will be enabled with the backend.</div></div>
+</section>
+
+<section id="about" class="view hidden page"><span class="eyebrow">ABOUT EDUSPARK LEARNING</span><h1>Helping Students Move from <span class="purple-text">Learning to Earning.</span></h1><p class="page-intro">EduSpark Learning is a student-focused career preparation platform that brings daily practice, interview preparation, resume tools, and job discovery together in one place.</p>
+ <div class="panels about-panels"><div class="panel"><h3>Accessible</h3><p>Support students across courses and educational backgrounds.</p></div><div class="panel"><h3>Practical</h3><p>Make preparation part of a consistent daily routine.</p></div><div class="panel"><h3>Personalised</h3><p>Help learners focus on their goals and improvement areas.</p></div></div>
+</section>
+</div>
+<footer><div class="logo footer-logo">🎓 Edu<span> Spark</span> Learning</div><p>Learn. Practise. Prepare. Get Hired.</p><p>© 2026 EduSpark Learning. All rights reserved.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
